@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusayr Chowdhury – portfolio</title>
+<meta name="claude:search" content="En minimalistisk portfolio-webbplats för en civilingenjörsstudent inom design, produktframtagning och flyg- och rymdteknik. Besökaren skrollar ned genom projektkort med CAD-modeller, FEM-analyser och foton och kan klicka vidare till en detaljsida med bildgalleri för varje projekt. Mörkt tema i svart och grafit med orangea accenter och suddiga orangea ljusfläckar som rör sig långsamt i toppen och kontakt via LinkedIn, likt en klassisk ingenjörsportfolio för GitHub Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#0e0f11;--ink:#ecedee;--soft:#9a9fa6;--sea:#1b1d21;--line:#26292e;--acc:#ff8a2a;--acc2:#ffb067;--card:#16181b}
+:root,:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(24px,7vw,96px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);transition:background .3s}
+header .wrap{max-width:none;padding-inline:clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:800;text-decoration:none;font-size:18px}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
+nav a:hover{color:var(--acc2);background:var(--sea)}
+.lang{min-height:40px;min-width:44px;margin-left:8px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 14px Overpass,sans-serif;cursor:pointer}
+.lang:hover{border-color:var(--acc);color:var(--acc)}
+.lang:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+nav{align-items:center}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(36px,5.6vw,54px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.01em}
+h3{font-size:22px}
+.mono{font:14px "Overpass Mono",monospace;color:var(--acc)}
+.top{position:relative;isolation:isolate;z-index:1;background:#121316;box-shadow:0 1px 0 rgba(255,138,42,.22),0 40px 80px -30px rgba(0,0,0,.9)}
+.top+section{border-top:0;padding-top:112px}
+.glow{position:absolute;inset:-64px 0 0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.glow i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;background:var(--acc);animation:drift 18s ease-in-out infinite alternate}
+.glow i:nth-child(1){width:46vw;height:46vw;max-width:620px;max-height:620px;left:-8%;top:-10%}
+.glow i:nth-child(2){width:34vw;height:34vw;max-width:480px;max-height:480px;right:-6%;top:8%;background:#ff5a1f;opacity:.35;animation-duration:23s;animation-delay:-6s}
+.glow i:nth-child(3){width:28vw;height:28vw;max-width:400px;max-height:400px;left:35%;top:45%;background:var(--acc2);opacity:.25;animation-duration:27s;animation-delay:-12s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(8vw,6vh) scale(1.15)}66%{transform:translate(-4vw,12vh) scale(.9)}100%{transform:translate(6vw,-4vh) scale(1.08)}}
+@media(max-width:820px){.glow i{filter:blur(60px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;justify-items:center;text-align:center;padding-block:72px 88px}
+.hero>div{max-width:820px;display:flex;flex-direction:column;align-items:center}
+.hero p{font-size:19px;color:var(--soft);max-width:38em;margin:20px auto 32px}
+.hero figure{margin:0;position:relative;width:100%}
+.hero figure img{border-radius:20px;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 40%;border:1px solid var(--line)}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:rgba(14,15,17,.85);padding:8px 14px;border-radius:999px;font-size:14px}
+.facts{display:flex;gap:48px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.facts b{display:block;font-size:32px;line-height:1;color:var(--acc)}
+.facts span{font-size:14px;color:var(--soft)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btns{justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 16px Overpass,sans-serif;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#0e0f11}
+.btn:hover{border-color:var(--acc2);color:var(--acc2)}
+.btn.main:hover{background:var(--acc2);border-color:var(--acc2);color:#0e0f11}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.head p{color:var(--soft);margin:0;max-width:30em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#3a3e44}
+.card .pic{display:block;aspect-ratio:16/10;background:#fff;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .pic img{transform:scale(1.04)}
+.card .body{padding:28px 30px 30px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card p{margin:0;color:var(--soft);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--sea);color:var(--acc2)}
+.card .btn{min-height:44px;padding:0 16px;font-size:15px;align-self:start;margin-top:6px}
+.card{position:relative;cursor:pointer}
+.card .btn.main::after{content:"";position:absolute;inset:0;z-index:1}
+.card:focus-within{border-color:var(--acc)}
+.about{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.about-text h2{margin-bottom:20px}
+.about p{margin:0 0 16px;color:var(--soft);max-width:62ch}
+.about .intro{color:var(--ink);font-size:clamp(18px,1.6vw,20px)}
+.about-meta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
+.label{font:600 13px Overpass,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 16px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.skill{border-left:2px solid var(--acc);padding:2px 0 2px 14px}
+.skill b{display:block;font-size:17px}
+.skill span{font-size:14px;color:var(--soft)}
+.langs{margin:0;color:var(--soft)}
+.exp{display:grid;gap:0;margin-top:8px}
+.exp li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 32px;padding:28px 0;border-top:1px solid var(--line);list-style:none}
+.exp li:last-child{border-bottom:1px solid var(--line)}
+.exp .when{color:var(--soft);font-size:15px;padding-top:4px}
+.exp h3{font-size:20px}
+.exp .org{color:var(--acc);font-size:15px;margin:4px 0 8px;display:block}
+.exp p{margin:0;color:var(--soft)}
+.exp ul{margin:0;padding:0}
+.direct{display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:16px;font-size:16px}
+.direct a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
+.direct a:hover{color:var(--acc2)}
+@media(max-width:640px){.exp li{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--sea)}
+.contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.contact p{color:var(--soft);margin:12px 0 0}
+.small{font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;align-self:center;padding:10px 4px}
+footer{padding:28px 0;font-size:14px;color:var(--soft)}
+#detalj{display:none;padding-block:48px 96px}
+body.detail #start{display:none}
+body.detail #detalj{display:block}
+.back{margin-bottom:32px}
+html{overflow-x:clip}
+.dhead{position:relative;margin:-112px calc(50% - 50vw) 0;min-height:clamp(420px,62vh,640px);overflow:hidden;background:#121316;box-shadow:0 1px 0 rgba(255,138,42,.22)}
+.dhead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.dhead::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,15,17,.35),rgba(14,15,17,0) 22%,rgba(14,15,17,0) 50%,rgba(14,15,17,.82))}
+.dhead .wrap{position:relative;z-index:1;min-height:inherit;display:flex;flex-direction:column;justify-content:space-between;padding-top:92px;padding-bottom:clamp(28px,4vw,48px)}
+.dhead .back{align-self:flex-start;margin:0;background:rgba(14,15,17,.6);backdrop-filter:blur(6px)}
+body.detail header{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px) saturate(1.2)}
+.dhead.fit{background:#f4f4f2}
+.dhead.fit>img{object-fit:contain;padding:72px 24px 120px}
+.dhead h1{margin-bottom:0;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;margin-top:32px}
+.anim+.dgrid{margin-top:56px}
+.dgrid h3{margin:32px 0 10px}
+.dgrid p,.dgrid li{color:var(--soft)}
+.lead{font-size:19px;color:var(--ink)!important;margin-top:0}
+.meta{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;align-self:start}
+.meta dl{margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px}
+.meta dt{color:var(--soft)}
+.meta dd{margin:0;font-weight:600}
+.anim{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#9bcdf0,#1257a0)}
+.anim svg{display:block;width:100%;height:auto}
+.anim #cart{transition:transform 2.4s cubic-bezier(.65,0,.35,1)}
+@media(prefers-reduced-motion:reduce){.anim #cart{transition:none}}
+.lagen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.anim .lagen{background:var(--card);padding:18px;gap:18px;border-top:1px solid var(--line)}
+.anim .lagen figure{background:var(--sea);transition:border-color .4s,opacity .4s;opacity:.55}
+.anim .lagen figure.on{border-color:var(--acc);opacity:1}
+.anim .lagen figure[role=button]{cursor:pointer}
+.anim .lagen figure[role=button]:hover{opacity:.85}
+.anim .lagen figure.on:hover{opacity:1}
+.anim .lagen figure:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.lagen figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lagen figcaption{padding:20px 24px 24px}
+.lagen figcaption b{display:block;font-size:20px;margin-bottom:6px;color:var(--acc)}
+.lagen figcaption span{color:var(--soft)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:48px}
+.gal figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.gal img{width:100%;height:100%;max-height:520px;object-fit:contain}
+.gal figure:first-child{grid-column:1/-1}
+.gal button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gal button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+#floatBack{position:fixed;left:50%;bottom:clamp(16px,3vw,28px);z-index:20;transform:translate(-50%,24px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);border-color:var(--line);box-shadow:0 10px 30px -10px rgba(0,0,0,.8)}
+#floatBack:hover{border-color:var(--acc);color:var(--acc2)}
+body.detail.far #floatBack{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+@media(prefers-reduced-motion:reduce){#floatBack{transition:none}}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,9,10,.94);display:none;touch-action:none;user-select:none}
+#lb.open{display:block}
+#lb .stage{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:92vw;max-height:84vh;object-fit:contain;transform-origin:0 0;cursor:zoom-in;will-change:transform}
+#lb.z img{cursor:grab}#lb.z.drag img{cursor:grabbing}
+#lb .bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:12px clamp(12px,3vw,28px);z-index:2}
+#lb .bar span{color:var(--soft);font:600 14px Overpass,sans-serif;margin-right:auto}
+#lb button{min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:rgba(22,24,27,.85);color:var(--ink);font:600 20px Overpass,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#lb button:hover{border-color:var(--acc);color:var(--acc2)}
+#lb button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:52px;font-size:26px}
+#lb .prev{left:clamp(8px,2vw,24px)}#lb .next{right:clamp(8px,2vw,24px)}
+@media(max-width:820px){.hero,.about,.about-meta,.dgrid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}.hero{padding-block:40px 64px;gap:36px}.hero figure img{aspect-ratio:4/3}nav a{padding:10px 8px}}
+@media(max-width:560px){nav a{display:none}.skills{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#">Nusayr Chowdhury<span>.</span></a>
+  <nav><a href="#projekt" data-t="navP">Projekt</a><a href="#om" data-t="navO">Om mig</a><a href="#erfarenhet" data-t="expH">Erfarenhet</a><a href="#kontakt" data-t="navK">Kontakt</a><button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button></nav>
+</div></header>
+
+<main id="start">
+  <div class="top">
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero">
+    <div>
+      <span class="mono" data-t="eyebrow">Civilingenjörsstudent · Flyg- och rymdteknik · KTH</span>
+      <h1 style="margin-top:14px" data-t="h1">Jag konstruerar saker som håller, från CAD till verkstad.</h1>
+      <p data-t="lead">Jag gillar hela kedjan: att förstå problemet, räkna på det, modellera det och sedan bygga det med egna händer. Här är ett urval av mina projekt.</p>
+      <div class="btns">
+        <a class="btn main" href="#projekt" data-t="seeP">Se mina projekt ↓</a>
+        <a class="btn li" href="#" data-t="li">Kontakta mig på LinkedIn</a>
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener" data-t="cv">Mitt CV</a>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <figure>
+      <img id="heroimg" src="img/plattform-foto.webp" alt="Den färdiga arbetsplattformen på taket av Teknikringen 31, bredvid antennen">
+      <figcaption data-t="cap">Arbetsplattformen på taket av Teknikringen 31</figcaption>
+    </figure>
+  </div>
+  </div>
+
+  <section id="projekt"><div class="wrap">
+    <div class="head">
+      <h2 data-t="navP">Projekt</h2>
+    </div>
+    <div class="grid" id="list"></div>
+  </div></section>
+
+  <section id="om"><div class="wrap">
+    <div class="about">
+      <img class="portrait" src="img/portratt.webp" alt="Nusayr Chowdhury" loading="lazy">
+      <div class="about-text">
+        <h2 data-t="navO">Om mig</h2>
+        <p class="intro" data-t="ab1">Jag läser civilingenjörsprogrammet Design och produktframtagning på KTH och går nu masterprogrammet i flyg- och rymdteknik. Mitt kandidatexamensarbete gjorde jag åt studentsatellitprojektet MIST, där vi konstruerade, räknade på och byggde en arbetsplattform som i dag står på taket. I mitt examensarbete för raketföreningen ÆSIR massoptimerade jag ett raketmunstycke med FEM i Ansys.</p>
+        <p data-t="ab2">Jag trivs lika bra framför CAD-programmet som i verkstaden, och tycker om att se en idé gå hela vägen från skiss till färdig produkt.</p>
+      </div>
+    </div>
+    <div class="about-meta">
+      <div><h3 class="label" data-t="skillsH">Kompetenser</h3><div class="skills" id="skills"></div></div>
+      <div>
+        <h3 class="label" data-t="toolsH">Verktyg och program</h3><ul class="tags" id="tools"></ul>
+        <h3 class="label" data-t="langH" style="margin-top:32px">Språk</h3><p class="langs" data-t="langs"></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="erfarenhet"><div class="wrap">
+    <div class="head"><h2 data-t="expH">Erfarenhet</h2></div>
+    <ul class="exp" id="exp"></ul>
+  </div></section>
+
+  <section id="kontakt" class="contact"><div class="wrap">
+    <div>
+      <h2 data-t="cH">Har du ett problem att lösa?</h2>
+      <p data-t="cP">Det enklaste sättet att nå mig är via LinkedIn.</p>
+      <div class="direct"><a href="mailto:nusayr@chowdhury.se">nusayr@chowdhury.se</a><a href="tel:+46704248700">+46 70 424 87 00</a></div>
+    </div>
+    <div class="btns">
+      <a class="btn main li" href="#" data-t="li">Kontakta mig på LinkedIn</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener" data-t="cv">Mitt CV</a>
+      <a class="small" href="https://github.com/nusayr380-sudo">GitHub</a>
+    </div>
+  </div></section>
+</main>
+
+<article id="detalj" class="wrap"></article>
+
+<footer><div class="wrap">© <span id="yr"></span> Nusayr Chowdhury · <span data-t="foot">Civilingenjörsstudent, flyg- och rymdteknik</span></div></footer>
+
+<a id="floatBack" class="btn" href="#projekt" data-t="back">← Alla projekt</a>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bild">
+  <div class="stage"><img alt=""></div>
+  <div class="bar"><span id="lbCount"></span><button type="button" data-a="out">−</button><button type="button" data-a="in">+</button><button type="button" data-a="close">✕</button></div>
+  <button type="button" class="nav prev" data-a="prev">‹</button><button type="button" class="nav next" data-a="next">›</button>
+</div>
+<script>
+{
+// Byt till din egen LinkedIn-adress, t.ex. https://www.linkedin.com/in/ditt-namn/
+const LINKEDIN = "https://www.linkedin.com/in/nusayr-c/";
+
+const projects = [
+  {id:"arbetsplattform", omslag:"plattform-foto", namn:"Arbetsplattform för markstationens antenn", typ:"Kandidatexamensarbete, KTH",
+   kort:"En rörlig arbetsplattform på ett lutande tak, så att den roterande antennen i MIST-projektets markstation kan underhållas säkert. Konstruerad, beräknad och byggd från grunden.",
+   tags:["CAD","FEM","Hållfasthet","Svetsning"],
+   bild:"plattform-cad",
+   problem:"Den roterande antennen i studentsatellitprojektet MIST:s markstation, på taket av Teknikringen 31, hade slutat fungera, och det fanns inget säkert sätt att komma åt den. Taket lutar cirka 11 grader och har ventilationstrumma, förankringssystem och kopplingsbox i vägen, och plattformen fick inte hamna i antennens rörelseområde.",
+   losning:"Vi valde en vagn som skjuts manuellt på räls mellan viloläge och arbetsläge. Rälsen gör att plattformen snabbt hamnar rätt utan farliga utfällningsmoment, de fasta räckena ger fallskydd, och man kliver upp direkt från takbryggan utan att gå på takpappen. Stativet byggdes i stål, svetsades och ytbehandlades med zink och hammarlack mot korrosion. Vagnen byggdes i rostfritt stål med golv av sträckmetall, och lyftes sedan på plats med kran.",
+   val:["Dimensionerad för 150 kg med säkerhetsfaktor 1,5, alltså 225 kg totalt","Följer AFS 2023:9 och SS-EN 1004-1:2020: toppräcke minst 1000 mm, sparkskydd minst 150 mm, halksäkert golv","Analytiska hållfasthetsberäkningar kontrollerade med FEM-analys (von Mises)","Monterad i fyra förankringsbultar i taket (vagnsbult M10 × 32, rostfri A2) vinkelräta mot takytan","Tillverkad i verkstaden på KTH:s fusionslabb med MIG- och TIG-svets, svarv och kallsåg"],
+   resultat:"Plattformen står i dag på taket, följer takets lutning, undviker alla hinder och gör att antennen kan underhållas säkert.",
+   lagen:[["Arbetsläge","plattform-arbete","Vid underhåll skjuts vagnen för hand längs rälsen fram till antennen, så att man kan arbeta säkert innanför räcket."],
+          ["Viloläge","plattform-vila","När antennen är i drift står vagnen längst ut på rälsen, utanför antennens rörelseområde. Det är också det tyngsta lastfallet för stativet, eftersom vagnen då står på den utskjutande delen."]],
+   fakta:[["Maxlast","150 kg"],["Säkerhetsfaktor","1,5"],["Material","Stål och rostfritt"]],
+   bilder:["plattform-4","plattform-20","plattform-cad","plattform-skiss-1","plattform-skiss-2","plattform-21","plattform-foto","plattform-7","plattform-5","plattform-3","plattform-8","plattform-6","plattform-9","plattform-14","plattform-15","plattform-16","plattform-17","plattform-12","plattform-13","plattform-18","plattform-19","plattform-11","plattform-10"]},
+  {id:"transportbox", omslag:"box-6", namn:"Transportbox för satelliten", typ:"Konstruktion och tillverkning",
+   kort:"En vidareutvecklad transportbox för MIST, en 3U-CubeSat: nya 3D-printade hörndelar, sidor i polykarbonat och en lösning där satelliten enkelt kan sättas in och tas ut.",
+   tags:["Rymdteknik","3D-print","Aluminiumprofil"], bild:"box-7",
+   problem:"En CubeSat är liten men väger ändå flera kilo och saknar lyftöglor, och solpanelerna är ömtåliga. Det fanns redan en transportbox, men den hade flera brister: sidorna var i spröd plexiglas och det var omständligt att få in och ut satelliten utan att riskera att ta i panelerna.",
+   losning:"Jag tog på mig att bygga om boxen. Ramen i aluminiumprofil behölls, men jag konstruerade och 3D-printade nya hörndelar och fästen, bytte sidopanelerna till polykarbonat och gjorde om lösningen så att satelliten kan sättas in och tas ut enkelt och säkert.",
+   val:["Nya hörndelar och fästen, konstruerade i CAD och 3D-printade","Sidopaneler i polykarbonat i stället för plexiglas: tåligare och spricker inte lika lätt","Enkel in- och urlastning av satelliten utan att man behöver ta i solpanelerna","Befintlig ram i aluminiumprofil återanvänd"],
+   resultat:"En transportbox som skyddar satelliten bättre och som är snabb och enkel att använda vid förvaring, transport och inför prov.",
+   fakta:[["Satellit","MIST, 3U-CubeSat"],["Satellitens mått","ca 10 × 10 × 34 cm"],["Ram","Aluminiumprofil"],["Hörn och fästen","3D-printade"],["Sidor","Polykarbonat"]], bilder:["box-7","box-5","box-6","box-8","box-9","box-10","box-11","rigg-3","rigg-6","rigg-1","rigg-5","rigg-4","rigg-2","rigg-7","rigg-8","rigg-10","rigg-9","rigg-11"]},
+  {id:"montering", omslag:"montering-15", omslagPos:"50% 30%", namn:"Analys, montering och test av satelliten", typ:"MIST, KTH",
+   kort:"Mitt arbete med studentsatelliten MIST, en 3U-CubeSat som ska skjutas upp med en Falcon 9: termiska analyser i Systema Thermica, CAD mot uppskjutningskraven, montering och demontering, samt läck-, vibrations- och termovakuumtester.",
+   tags:["Rymdteknik","Termisk analys","Thermica","CAD","Test"], bild:"montering-10",
+   problem:"Innan uppskjutning måste satelliten byggas ihop, klara en rad tester och uppfylla kraven från uppskjutningsleverantören. Man måste också veta att delsystem och experiment håller sig inom sina temperaturgränser i rymden. Ett fullständigt termiskt balanstest (TBT) var planerat, men det beslutades att det inte skulle genomföras.",
+   losning:"Jag har arbetat brett i projektet, från analys och CAD till praktiskt arbete i labbet. När det bestämdes att balanstestet inte skulle genomföras tog jag initiativ till att simulera det i stället, med de senaste Thermica-simuleringarna och en osäkerhetsmarginal där varje komponent jämfördes mot sina temperaturgränser. Där gränserna överskrids går man vidare med fördjupade simuleringar i Ansys eller NX.",
+   bidrag:["Termiska analyser i Systema Thermica (Airbus), med kall- och varmfall och 15 % osäkerhetsmarginal","Skrev en steg-för-steg-instruktion för Thermica-simuleringarna, så att andra i projektet kan ta över","CAD-modell av satelliten för att verifiera kraven från uppskjutningsleverantören Exolaunch, tillsammans med deras CAD av POD:en som satelliten sitter i vid uppskjutningen från Falcon 9","Satte ihop satellitens bottenstack (satelliten är uppbyggd av tre stackar) och hjälpte till att montera hela satelliten inför termovakuumtestet","Monterade satelliten i vakuumtanken inför termovakuumtestet (TVAC)","Hjälpte till vid läcktestet och vid demonteringen efteråt, där vi hittade en kondensator på EPS-kortet (kraftsystemet) som hade bränts under testet","Rensade satelliten från Loctite och epoxi inför ommontering","Tejpade antistatiskt material på det svarta metallhuset som satelliten satt i under vibrationstestet"],
+   val:["Känslighetsanalys av hur ändrad värmeeffekt i iMTQ, Nanoprop och OBC påverkar temperaturen hos SEU och kameran","Kartläggning av vilka experiment och delsystem som hamnar utanför sina drift- och lagringsgränser"],
+   resultat:"", fakta:[["Satellit","MIST, 3U-CubeSat"],["Uppskjutning","Falcon 9 via Exolaunch"],["Verktyg","Systema Thermica, CAD"],["Tester","Läcktest, vibration, TVAC"]], bilder:["montering-7","box-1","sat-1","sat-2","box-2","box-3","box-4","montering-2","montering-4","montering-5","montering-1","montering-6","montering-3","montering-8","montering-9","montering-10","montering-11","montering-12","montering-13","montering-14","montering-15","montering-16","montering-17"]},
+  {id:"kamerafaste", omslag:"kamera-1", omslagPos:"50% 40%", namn:"Kamerafäste för taket", typ:"Konstruktion och tillverkning",
+   kort:"Ett fäste i rostfritt stål för en kamera på takkanten, placerat så att kameran kan övervaka markstationens antenn när den rör sig.",
+   tags:["CAD","Rostfritt stål","Tillverkning"], bild:"kamera-3",
+   problem:"Markstationens antenn på taket rör sig när den följer satelliter, och man ville kunna se den på distans. Kameran behövde sitta stabilt på takkanten, tåla väder och vind och ha fri sikt mot antennen genom hela rörelsen.",
+   losning:"Jag konstruerade fästet i CAD och bestämde kamerans placering och vinkel, så att antennen syns i bild när den rör sig. Vid tillverkningen fick jag hjälp med att bocka plåten och kapa bort den rundade delen. Fästet monterades sedan på takkanten.",
+   val:["Fäste i rostfritt stål som tål att sitta utomhus året runt","Kamerans placering och vinkel valda så att antennen hålls i bild genom hela sin rörelse","Bockad plåt som tillverkas med få operationer","Skyddshus för kameran och komponenterna modellerat i CAD"],
+   resultat:"Kameran sitter i dag på takkanten och ger uppsikt över antennen när den rör sig.", fakta:[["Material","Rostfritt stål"],["Tillverkning","Bockning och kapning"],["Placering","Takkanten, Teknikringen 31"]], bilder:["kamera-3","kamera-1","kamera-cad-1","kamera-cad-5","kamera-cad-7","kamera-4"]},
+  {id:"snabbkoppling", omslag:"koppling-2", omslagPos:"50% 55%", namn:"Utfällbar snabbkoppling för raketen Mjollnir", typ:"Uppdrag från ÆSIR",
+   kort:"En snabbkoppling för påfyllning av lustgas som sitter på en utfällbar arm, så att den lossnar och svänger undan från ÆSIR:s raket Mjollnir innan uppskjutningen.",
+   tags:["CAD","3D-print","Mekanism","Prototyp"], bild:"koppling-2",
+   problem:"Raketföreningen ÆSIR anlitade mig och två vänner för att lösa ett problem med påfyllningen av lustgas (dikväveoxid) till deras raket Mjollnir. Kopplingen för påfyllningen får inte sitta kvar eller vara i vägen när raketen avfyras, utan måste kunna lossas och komma ur vägen.",
+   losning:"Vi utgick från en befintlig design för kopplingen och byggde vidare på den. Kopplingen placerades på en arm som fälls ut när den lossas, så att den hamnar utom räckhåll för raketen vid uppskjutningen. Idéerna togs fram på whiteboard, modellerades i CAD och provades som 3D-printade prototyper monterade på aluminiumprofil.",
+   val:["Byggde vidare på en befintlig kopplingsdesign i stället för att börja om från noll","Utfällbar arm som för bort kopplingen från raketen när den har lossats","3D-printade prototyper för att snabbt prova och iterera mekanismen","Aluminiumprofil som stomme för att enkelt kunna justera och bygga om"],
+   resultat:"", fakta:[["Uppdragsgivare","ÆSIR"],["Raket","Mjollnir"],["Medium","Lustgas (N₂O)"],["Team","3 personer"]], bilder:["koppling-2","koppling-1","koppling-3","koppling-4","koppling-5","koppling-6"]},
+  {id:"munstycke", omslag:"munstycke-10", omslagPos:"50% 50%", namn:"Massoptimering av raketmunstycke", typ:"Examensarbete, KTH · raketföreningen ÆSIR",
+   kort:"Ett lättare munstycke till hybridraketen Gungnir. Jämförelse av betong, stål och en komposit av stengods och kolfiber med termisk och strukturell FEM i Ansys.",
+   tags:["FEM","Ansys","Termisk analys","Material"], bild:"munstycke-2",
+   problem:"Raketföreningen ÆSIR:s raket Gungnir har en hybridmotor på 6–7 kg och är baktung. Det nuvarande munstycket är gjutet i betong och väger cirka 733 g. Frågan var hur mycket munstycket kan bantas med bibehållen säkerhetsfaktor 1,5, och vilka material som klarar de termiska och strukturella lasterna.",
+   losning:"Jag bestämde munstyckets övergripande form utifrån motorns prestanda med HRAP och RPA, modellerade tre varianter i CAD och simulerade dem med Ansys Transient Thermal och Static Structural. Kompositmunstycket, som är billigare att tillverka än stålvarianten, massoptimerades vidare.",
+   val:["Tre koncept: betong (dagens lösning), stål och en komposit av stengods med kolfiberarmering","Materialdata från Granta EduPack, jämförda mot maximal brukstemperatur och sträckgräns","Kopplad simulering: transient termisk last från gasen följd av statisk tryck- och temperaturlast","Kolfibern bär strukturen även om stengodset spricker av värmen","Massa beräknad från CAD-volym och densitet och jämförd med betongmunstycket"],
+   resultat:"Betongmunstycket klarade varken temperaturen eller trycket. Stålmunstycket klarade båda med säkerhetsfaktor 1,5 och vägde 682 g. Kompositmunstycket klarade spänningarna med säkerhetsfaktor 1,5 och vägde 537 g, cirka 27 % lättare än dagens betongmunstycke.",
+   fakta:[["Dagens munstycke","733 g (betong)"],["Stål","682 g"],["Komposit","537 g"],["Säkerhetsfaktor","1,5"]],
+   bilder:["munstycke-2","munstycke-1","munstycke-3","munstycke-4","munstycke-18","munstycke-13","munstycke-10","munstycke-11","munstycke-14","munstycke-16","munstycke-8","munstycke-9","munstycke-12","munstycke-17"]},
+  {id:"domkraft", omslag:"domkraft-2", omslagPos:"50% 50%", namn:"Saxdomkraft", typ:"CAD-projekt, kurs MF1064 vid KTH",
+   kort:"En komplett saxdomkraft modellerad i CAD inom kursen MF1064, med gängad spindel, leder och lagring. Ett renodlat CAD-projekt där fokus låg på en genomarbetad och snygg modell.",
+   tags:["CAD","Mekanismer"], bild:"domkraft-1",
+   problem:"", losning:"", val:[], resultat:"", fakta:[["Kurs","MF1064 Modellering och simulering i design och produktframtagning, KTH"],["Omfattning","9 hp"],["Typ","CAD-modell och rendering"]], bilder:["domkraft-1","domkraft-2"]},
+  {id:"timer", omslag:"timer-omslag", omslagPos:"50% 45%", namn:"Handhållen timer", typ:"Produktdesign, kurs MF1062 vid KTH",
+   kort:"Ett tidsverktyg för personer med NPF- eller autismdiagnos, framtaget i grupp: en handhållen timer som gör det lätt att se hur mycket tid som har gått och som är enkel att använda.",
+   tags:["Produktdesign","Användarcentrerad design","CAD","Rendering"], bild:"timer-3",
+   problem:"Många med NPF- eller autismdiagnos har svårt att uppfatta och hålla koll på tid, och vanliga klockor och timers kan vara svåra att förstå eller krångliga att använda. Uppgiften i kursen var att designa ett tidsrelaterat hjälpmedel för just den målgruppen.",
+   losning:"Vi tog fram en handhållen timer där den tid som har gått och den som är kvar visas som en tydlig, krympande yta runt displayen i stället för bara siffror. Enheten styrs med några få stora knappar och har ett clips så att den kan bäras med. Arbetet gick från skisser till CAD-modell, sprängskiss och renderingar, med kursens fokus på användarbehov, ergonomi och ett trovärdigt, tillverkningsbart koncept.",
+   val:["Visuell nedräkning som en yta som krymper, så att tiden går att uppfatta med en snabb blick","Få och tydliga knappar för att göra enheten enkel att använda","Formgivning anpassad för att bäras med, med clips på baksidan","Sprängskiss för att visa hur display, elektronik och skal byggs ihop"],
+   resultat:"", fakta:[["Kurs","MF1062 Design och produktframtagning, KTH"],["Omfattning","6 hp"],["Målgrupp","Personer med NPF eller autism"],["Arbetsform","Grupprojekt"]], bilder:["timer-3","timer-1","timer-2","timer-4"]},
+  {id:"multiverktyg", omslag:"verktyg-4", omslagPos:"50% 55%", namn:"Multiverktyg", typ:"Produktdesign, kurs MF1061 vid KTH",
+   kort:"Ett snyggt fickverktyg för studenter, med verktyg som behövs i vardagen och en ficka för plektrum för den som spelar musik. Från CAD-modell och renderingar till fysisk prototyp.",
+   tags:["Produktdesign","CAD","Prototyp"], bild:"verktyg-4",
+   problem:"Uppgiften i kursen var att ta fram ett multiverktyg, främst för studenter. Det skulle se bra ut och innehålla verktyg som faktiskt är relevanta för målgruppen, och samtidigt passa den som är musikintresserad.",
+   losning:"Verktyget fick ett kompakt skal med utfällbara verktyg och en inbyggd ficka för plektrum. Designen togs fram i CAD, visualiserades med renderingar och byggdes sedan som en fysisk prototyp, med hänsyn till form, funktion och tillverkning.",
+   val:["Verktyg valda efter vad en student faktiskt behöver","Ficka för plektrum för musikintresserade användare","Kompakt form som får plats i fickan","Fokus på ett snyggt och genomarbetat utseende"],
+   resultat:"", fakta:[["Kurs","MF1061 Introduktion till design och produktframtagning, KTH"],["Omfattning","9 hp"],["Målgrupp","Studenter, särskilt musikintresserade"]], bilder:["verktyg-4","verktyg-3","verktyg-1","verktyg-2"]}
+];
+// Engelska översättningar, per projekt-id
+const EN = {
+  arbetsplattform:{namn:"Work platform for the ground station antenna",typ:"Bachelor thesis, KTH",
+    kort:"A movable work platform on a sloping roof, so that the rotating antenna of the MIST project's ground station can be maintained safely. Designed, calculated and built from scratch.",
+    tags:["CAD","FEA","Solid mechanics","Welding"],
+    problem:"The rotating antenna of the student satellite project MIST's ground station, on the roof of Teknikringen 31, had stopped working and there was no safe way to reach it. The roof slopes about 11 degrees, a ventilation duct, anchoring system and junction box were in the way, and the platform could not enter the antenna's range of motion.",
+    losning:"We chose a cart that is pushed by hand on rails between a rest position and a working position. The rails let the platform be positioned quickly without dangerous fold-out steps, the fixed railings provide fall protection, and you step on directly from the roof walkway without walking on the roofing felt. The frame was made of steel, welded and treated with zinc and hammer paint against corrosion. The cart was built in stainless steel with an expanded metal floor and then lifted into place by crane.",
+    val:["Dimensioned for 150 kg with a safety factor of 1.5, i.e. 225 kg in total","Complies with AFS 2023:9 and SS-EN 1004-1:2020: top rail at least 1000 mm, toe board at least 150 mm, slip-resistant floor","Analytical strength calculations verified with FEA (von Mises)","Mounted on four anchor bolts in the roof (M10 × 32 carriage bolts, stainless A2) perpendicular to the roof surface","Manufactured in the workshop of KTH's fusion lab with MIG and TIG welding, lathe and cold saw"],
+    resultat:"The platform now stands on the roof, follows its slope, avoids every obstacle and lets the antenna be maintained safely.",
+    lagen:[["Working position","For maintenance, the cart is pushed by hand along the rails up to the antenna, so that you can work safely inside the railing."],
+           ["Rest position","While the antenna is in operation, the cart stands at the far end of the rails, outside the antenna's range of motion. This is also the heaviest load case for the frame, since the cart then sits on the overhanging part."]],
+    fakta:[["Max load","150 kg"],["Safety factor","1.5"],["Material","Steel and stainless steel"]]},
+  transportbox:{namn:"Transport box for the satellite",typ:"Design and manufacturing",
+    kort:"An improved transport box for MIST, a 3U CubeSat: new 3D-printed corner pieces, polycarbonate sides and a design that makes it easy to put the satellite in and take it out.",
+    tags:["Space technology","3D printing","Aluminium profile"],
+    problem:"A CubeSat is small but still weighs several kilograms, has no lifting points and has fragile solar panels. A transport box already existed, but it had several shortcomings: the sides were brittle acrylic (plexiglass), and getting the satellite in and out without touching the panels was awkward.",
+    losning:"I took on rebuilding the box. The aluminium profile frame was kept, but I designed and 3D-printed new corner pieces and brackets, replaced the side panels with polycarbonate and reworked the design so the satellite can be put in and taken out easily and safely.",
+    val:["New corner pieces and brackets, designed in CAD and 3D-printed","Polycarbonate side panels instead of acrylic: tougher and less prone to cracking","Easy loading and unloading of the satellite without touching the solar panels","Existing aluminium profile frame reused"],
+    resultat:"A transport box that protects the satellite better and is quick and easy to use for storage, transport and before tests.",
+    fakta:[["Satellite","MIST, 3U CubeSat"],["Satellite size","approx. 10 × 10 × 34 cm"],["Frame","Aluminium profile"],["Corners and brackets","3D-printed"],["Sides","Polycarbonate"]]},
+  montering:{namn:"Analysis, assembly and testing of the satellite",typ:"MIST, KTH",
+    kort:"My work on the student satellite MIST, a 3U CubeSat to be launched on a Falcon 9: thermal analyses in Systema Thermica, CAD against the launch requirements, assembly and disassembly, and leak, vibration and thermal vacuum tests.",
+    tags:["Space technology","Thermal analysis","Thermica","CAD","Testing"],
+    problem:"Before launch, the satellite has to be assembled, pass a series of tests and meet the launch provider's requirements. You also need to know that subsystems and experiments stay within their temperature limits in space. A full thermal balance test (TBT) was planned, but it was decided that it would not be carried out.",
+    losning:"I have worked broadly in the project, from analysis and CAD to hands-on work in the lab. When it was decided that the balance test would not be carried out, I took the initiative to simulate it instead, using the latest Thermica simulations with an uncertainty margin and comparing each component against its temperature limits. Where limits are exceeded, the next step is more detailed simulations in Ansys or NX.",
+    bidrag:["Thermal analyses in Systema Thermica (Airbus), with cold and hot cases and a 15 % uncertainty margin","Wrote a step-by-step guide for the Thermica simulations so others in the project can take over","CAD model of the satellite to verify the requirements from the launch provider Exolaunch, together with their CAD of the POD that holds the satellite during launch on Falcon 9","Assembled the satellite's bottom stack (the satellite is built from three stacks) and helped assemble the whole satellite before the thermal vacuum test","Mounted the satellite in the vacuum chamber for the thermal vacuum test (TVAC)","Helped with the leak test and the disassembly afterwards, where we found a capacitor on the EPS board (power system) that had burnt during the test","Cleaned Loctite and epoxy off the satellite before reassembly","Taped antistatic material onto the black metal housing that held the satellite during the vibration test"],
+    val:["Sensitivity analysis of how changed heat dissipation in the iMTQ, Nanoprop and OBC affects the temperature of the SEU and camera","Mapping of which experiments and subsystems fall outside their operating and storage limits"],
+    fakta:[["Satellite","MIST, 3U CubeSat"],["Launch","Falcon 9 via Exolaunch"],["Tools","Systema Thermica, CAD"],["Tests","Leak test, vibration, TVAC"]]},
+  kamerafaste:{namn:"Roof camera mount",typ:"Design and manufacturing",
+    kort:"A stainless steel mount for a camera on the roof edge, positioned so that the camera can monitor the ground station antenna as it moves.",
+    tags:["CAD","Stainless steel","Manufacturing"],
+    problem:"The ground station antenna on the roof moves as it tracks satellites, and the team wanted to be able to watch it remotely. The camera had to sit firmly on the roof edge, withstand weather and wind, and keep a clear view of the antenna through its whole range of motion.",
+    losning:"I designed the mount in CAD and chose the camera's position and angle so that the antenna stays in view as it moves. For manufacturing, I got help bending the sheet metal and cutting off the rounded part. The mount was then installed on the roof edge.",
+    val:["Stainless steel mount that can stay outdoors all year round","Camera position and angle chosen to keep the antenna in view through its whole motion","Bent sheet metal that can be made in few operations","Protective housing for the camera and components modelled in CAD"],
+    resultat:"The camera now sits on the roof edge and keeps an eye on the antenna as it moves.",
+    fakta:[["Material","Stainless steel"],["Manufacturing","Bending and cutting"],["Location","Roof edge, Teknikringen 31"]]},
+  snabbkoppling:{namn:"Swing-away quick coupling for the rocket Mjollnir",typ:"Commission from ÆSIR",
+    kort:"A quick coupling for filling nitrous oxide that sits on a swing-away arm, so that it releases and swings clear of ÆSIR's rocket Mjollnir before launch.",
+    tags:["CAD","3D printing","Mechanism","Prototype"],
+    problem:"The rocket association ÆSIR commissioned me and two friends to solve a problem with filling their rocket Mjollnir with nitrous oxide (N₂O). The fill coupling must not stay attached or get in the way when the rocket is launched; it has to release and move out of the way.",
+    losning:"We started from an existing coupling design and built on it. The coupling was placed on an arm that swings out when it releases, so that it ends up out of the rocket's reach at launch. Ideas were developed on a whiteboard, modelled in CAD and tested as 3D-printed prototypes mounted on aluminium profile.",
+    val:["Built on an existing coupling design instead of starting from scratch","Swing-away arm that moves the coupling away from the rocket once released","3D-printed prototypes to quickly test and iterate the mechanism","Aluminium profile as a frame for easy adjustment and rebuilding"],
+    fakta:[["Client","ÆSIR"],["Rocket","Mjollnir"],["Medium","Nitrous oxide (N₂O)"],["Team","3 people"]]},
+  munstycke:{namn:"Mass optimisation of a rocket nozzle",typ:"Thesis, KTH · rocket society ÆSIR",
+    kort:"A lighter nozzle for the hybrid rocket Gungnir. Concrete, steel and a stoneware–carbon fibre composite compared using thermal and structural FEA in Ansys.",
+    tags:["FEA","Ansys","Thermal analysis","Materials"],
+    problem:"The rocket society ÆSIR's rocket Gungnir has a 6–7 kg hybrid motor and is tail-heavy. The current nozzle is cast in concrete and weighs about 733 g. The question was how much lighter the nozzle could be made while keeping a safety factor of 1.5, and which materials can withstand the thermal and structural loads.",
+    losning:"I determined the nozzle's overall geometry from the motor performance using HRAP and RPA, modelled three variants in CAD and simulated them with Ansys Transient Thermal and Static Structural. The composite nozzle, which is cheaper to manufacture than the steel version, was then optimised further.",
+    val:["Three concepts: concrete (the current solution), steel and a composite of stoneware reinforced with carbon fibre","Material data from Granta EduPack, checked against maximum service temperature and yield strength","Coupled simulation: transient thermal load from the gas followed by static pressure and temperature load","The carbon fibre carries the structure even if the stoneware cracks from the heat","Mass calculated from CAD volume and density and compared with the concrete nozzle"],
+    resultat:"The concrete nozzle withstood neither the temperature nor the pressure. The steel nozzle withstood both with a safety factor of 1.5 and weighed 682 g. The composite nozzle withstood the stresses with a safety factor of 1.5 and weighed 537 g, about 27 % lighter than the current concrete nozzle.",
+    fakta:[["Current nozzle","733 g (concrete)"],["Steel","682 g"],["Composite","537 g"],["Safety factor","1.5"]]},
+  domkraft:{namn:"Scissor jack",typ:"CAD project, course MF1064 at KTH",kort:"A complete scissor jack modelled in CAD in the course MF1064, with threaded spindle, joints and bearings. A pure CAD project focused on a well-crafted, good-looking model.",tags:["CAD","Mechanisms"],fakta:[["Course","MF1064 Modelling and Simulation in Design and Product Development, KTH"],["Credits","9 ECTS"],["Type","CAD model and rendering"]]},
+  timer:{namn:"Handheld timer",typ:"Product design, course MF1062 at KTH",kort:"A time tool for people with neurodevelopmental conditions or autism, developed in a group: a handheld timer that makes it easy to see how much time has passed and is simple to use.",tags:["Product design","User-centred design","CAD","Rendering"],
+    problem:"Many people with neurodevelopmental conditions (such as ADHD) or autism find it hard to perceive and keep track of time, and ordinary clocks and timers can be hard to understand or awkward to use. The course assignment was to design a time-related aid for this group.",
+    losning:"We developed a handheld timer where elapsed and remaining time are shown as a clear, shrinking area around the display instead of just numbers. The device is controlled with a few large buttons and has a clip so it can be carried. The work went from sketches to a CAD model, exploded view and renderings, with the course's focus on user needs, ergonomics and a credible, producible concept.",
+    val:["Visual countdown as a shrinking area, so time can be read at a glance","Few, clear buttons to keep the device easy to use","Designed to be carried, with a clip on the back","Exploded view showing how display, electronics and housing fit together"],
+    fakta:[["Course","MF1062 Design and Product Development, KTH"],["Credits","6 ECTS"],["Target group","People with neurodevelopmental conditions or autism"],["Format","Group project"]]},
+  multiverktyg:{namn:"Multitool",typ:"Product design, course MF1061 at KTH",kort:"A good-looking pocket tool for students, with tools they need day to day and a pocket for guitar picks for those who play music. From CAD model and renderings to a physical prototype.",tags:["Product design","CAD","Prototype"],
+    problem:"The course assignment was to develop a multitool, mainly for students. It had to look good and contain tools that are actually relevant to the target group, while also suiting people who are into music.",
+    losning:"The tool got a compact housing with fold-out tools and a built-in pocket for guitar picks. The design was developed in CAD, visualised with renderings and then built as a physical prototype, taking form, function and manufacturing into account.",
+    val:["Tools chosen for what a student actually needs","Pocket for guitar picks for music lovers","Compact shape that fits in a pocket","Focus on a clean, well-crafted look"],
+    fakta:[["Course","MF1061 Introduction to Design and Product Development, KTH"],["Credits","9 ECTS"],["Target group","Students, especially music lovers"]]}
+};
+
+const skills = {
+  sv:[["CAD","3D-modellering och ritningar"],["FEM","Strukturell och termisk analys"],["Hållfasthetslära","Analytiska beräkningar"],["Verkstad","MIG/TIG-svets, svarv, kapning"],["Produktdesign","Från skiss till rendering"],["Standarder","AFS och SS-EN i praktiken"]],
+  en:[["CAD","3D modelling and drawings"],["FEA","Structural and thermal analysis"],["Solid mechanics","Analytical calculations"],["Workshop","MIG/TIG welding, lathe, cutting"],["Product design","From sketch to rendering"],["Standards","AFS and SS-EN in practice"]]};
+const facts = {
+  sv:[[projects.length,"projekt"],["150 kg","dimensionerad last, examensarbete"],["1","plattform på riktigt tak"]],
+  en:[[projects.length,"projects"],["150 kg","design load, bachelor thesis"],["1","platform on a real roof"]]};
+
+const tools = ["Solid Edge","Fusion 360","Ansys","Systema Thermica","MATLAB","Python","HRAP","RPA","Bambu Studio","Microsoft Office","Adobe"];
+const exp = {
+  sv:[["Feb 2026 – nu","Framdrivningsingenjör","ÆSIR, Stockholm","Modellering i Siemens Solid Edge, simulering med Transient Thermal och Static Structural i Ansys och utveckling av ett munstycke till en hybridraket i keramik och kompositmaterial."],
+      ["Jan 2026 – nu","Koordinator för Thermal Team","MIST, KTH","Termiska simuleringar av MIST-satelliten (CubeSat) i Systema Thermica, utvecklat av Airbus."],
+      ["Apr 2025 – dec 2025","Ingenjör i Mechanical Team","MIST, KTH","Modellering, konstruktion och test av rälssystemet med vagn på taket av Teknikringen 31 för underhåll av markstationens antenn. Ritningar, toleranser och utveckling av transportboxen till 3U-CubeSaten."]],
+  en:[["Feb 2026 – present","Propulsion Engineer","ÆSIR, Stockholm","Modelling in Siemens Solid Edge, simulation with Transient Thermal and Static Structural in Ansys, and development of a ceramic and composite nozzle for a hybrid rocket."],
+      ["Jan 2026 – present","Thermal Team Coordinator","MIST, KTH","Thermal simulations of the MIST CubeSat in Systema Thermica, developed by Airbus."],
+      ["Apr 2025 – Dec 2025","Mechanical Team Engineer","MIST, KTH","Modelling, design and testing of the rail system and cart on the roof of Teknikringen 31 for maintaining the ground station antenna. Drawings, tolerances and development of the transport box for the 3U CubeSat."]]};
+
+const UI = {
+  sv:{navP:"Projekt",navO:"Om mig",navK:"Kontakt",eyebrow:"Civilingenjörsstudent · Flyg- och rymdteknik · KTH",
+    h1:"Jag konstruerar saker som håller, från CAD till verkstad.",
+    lead:"Jag gillar hela kedjan: att förstå problemet, räkna på det, modellera det och sedan bygga det med egna händer. Här är ett urval av mina projekt.",
+    seeP:"Se mina projekt ↓",li:"Kontakta mig på LinkedIn",cap:"Arbetsplattformen på taket av Teknikringen 31",
+    alt:"Den färdiga arbetsplattformen på taket av Teknikringen 31, bredvid antennen",
+    ab1:"Jag läser civilingenjörsprogrammet Design och produktframtagning på KTH och går nu masterprogrammet i flyg- och rymdteknik. Mitt kandidatexamensarbete gjorde jag åt studentsatellitprojektet MIST, där vi konstruerade, räknade på och byggde en arbetsplattform som i dag står på taket. I mitt examensarbete för raketföreningen ÆSIR massoptimerade jag ett raketmunstycke med FEM i Ansys.",
+    ab2:"Jag trivs lika bra framför CAD-programmet som i verkstaden, och tycker om att se en idé gå hela vägen från skiss till färdig produkt.",
+    cH:"Har du ett problem att lösa?",cP:"Det enklaste sättet att nå mig är via LinkedIn, men du kan också mejla eller ringa.",expH:"Erfarenhet",toolsH:"Verktyg och program",skillsH:"Kompetenser",langH:"Språk",langs:"Flytande svenska, engelska och bengaliska. Grundläggande franska.",foot:"Civilingenjörsstudent, flyg- och rymdteknik",
+    see:"Se projektet →",contrib:"Mitt bidrag",lbOpen:"Visa bild",lbClose:"Stäng",lbPrev:"Föregående bild",lbNext:"Nästa bild",lbIn:"Zooma in",lbOut:"Zooma ut",cv:"Mitt CV",diva:"Läs rapporten på DiVA",back:"← Alla projekt",prob:"Problemet",sol:"Lösningen",tech:"Tekniska val",res:"Resultat",ask:"Fråga mig om projektet",modes:"Viloläge och arbetsläge",rest:"Viloläge",work:"Arbetsläge",auto:"Spelas upp när du skrollar hit",
+    other:"EN",otherLabel:"Switch to English",title:"Nusayr Chowdhury – portfolio"},
+  en:{navP:"Projects",navO:"About",navK:"Contact",eyebrow:"MSc student · Aerospace Engineering · KTH",
+    h1:"I design things that hold, from CAD to the workshop.",
+    lead:"I enjoy the whole chain: understanding the problem, calculating it, modelling it and then building it with my own hands. Here is a selection of my projects.",
+    seeP:"See my projects ↓",li:"Contact me on LinkedIn",cap:"The work platform on the roof of Teknikringen 31",
+    alt:"The finished work platform on the roof of Teknikringen 31, next to the antenna",
+    ab1:"I study the Master of Science in Engineering programme in Design and Product Realisation at KTH and am now in the master's programme in Aerospace Engineering. I did my bachelor thesis for the student satellite project MIST, where we designed, calculated and built a work platform that now stands on the roof. In my thesis for the rocket society ÆSIR, I optimised the mass of a rocket nozzle using FEA in Ansys.",
+    ab2:"I am just as comfortable in front of the CAD software as in the workshop, and I enjoy seeing an idea go all the way from sketch to finished product.",
+    cH:"Got a problem to solve?",cP:"The easiest way to reach me is through LinkedIn, but you can also email or call.",expH:"Experience",toolsH:"Tools and software",skillsH:"Skills",langH:"Languages",langs:"Fluent in Swedish, English and Bengali. Basic French.",foot:"MSc student, Aerospace Engineering",
+    see:"View project →",contrib:"My contribution",lbOpen:"View image",lbClose:"Close",lbPrev:"Previous image",lbNext:"Next image",lbIn:"Zoom in",lbOut:"Zoom out",cv:"My CV",diva:"Read the report on DiVA",back:"← All projects",prob:"The problem",sol:"The solution",tech:"Technical choices",res:"Result",ask:"Ask me about the project",modes:"Rest position and working position",rest:"Rest position",work:"Working position",auto:"Plays when you scroll here",
+    other:"SV",otherLabel:"Byt till svenska",title:"Nusayr Chowdhury – portfolio"}
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tags = t => `<ul class="tags">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const img = (n, alt) => `<img src="img/${esc(n)}.webp" alt="${esc(alt)}" loading="lazy">`;
+
+let lang = "sv";
+try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch(e) {}
+const t = k => UI[lang][k];
+const f = (p, k) => (lang === "en" && EN[p.id] && EN[p.id][k] !== undefined) ? EN[p.id][k] : p[k];
+const modes = p => p.lagen && p.lagen.map(([n,b,d],i) => lang === "en" && EN[p.id].lagen ? [EN[p.id].lagen[i][0], b, EN[p.id].lagen[i][1]] : [n,b,d]);
+
+document.querySelectorAll("a.li").forEach(a => a.href = LINKEDIN);
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.getElementById("heroimg").alt = t("alt");
+  const b = document.getElementById("lang");
+  b.textContent = t("other"); b.setAttribute("aria-label", t("otherLabel"));
+  document.getElementById("list").innerHTML = projects.map(p => `
+  <article class="card">
+    <a class="pic" href="#${p.id}" tabindex="-1">${img(p.bild, f(p,"namn"))}</a>
+    <div class="body">
+      <span class="mono">${esc(f(p,"typ"))}</span>
+      <h3>${esc(f(p,"namn"))}</h3>
+      <p>${esc(f(p,"kort"))}</p>
+      ${tags(f(p,"tags"))}
+      <a class="btn main" href="#${p.id}">${t("see")}</a>
+    </div>
+  </article>`).join("");
+  document.getElementById("skills").innerHTML = skills[lang].map(([n,d]) =>
+    `<div class="skill"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join("");
+  document.getElementById("exp").innerHTML = exp[lang].map(([w,r,o,d]) =>
+    `<li><span class="when">${esc(w)}</span><div><h3>${esc(r)}</h3><span class="org">${esc(o)}</span><p>${esc(d)}</p></div></li>`).join("");
+  document.getElementById("tools").innerHTML = tools.map(x=>`<li>${esc(x)}</li>`).join("");
+  document.getElementById("facts").innerHTML = facts[lang].map(([v,l]) =>
+    `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "sv" ? "en" : "sv";
+  try { localStorage.setItem("lang", lang); } catch(e) {}
+  render();
+  if (document.body.classList.contains("detail")) showDetail(false);
+});
+
+const det = document.getElementById("detalj");
+function showDetail(scroll){
+  const p = projects.find(x => x.id === location.hash.slice(1));
+  if(!p) return;
+  const sec = (h, x) => x ? `<h3>${h}</h3><p>${esc(x)}</p>` : "";
+  const val = f(p,"val"), fakta = f(p,"fakta"), m = modes(p);
+  det.innerHTML = `
+    ${p.omslag ? "" : `<a class="btn back" href="#projekt">${t("back")}</a>`}
+    ${p.omslag ? `<div class="dhead${p.omslagPos==="contain"?" fit":""}"><img src="img/${esc(p.omslag)}.webp" alt=""${p.omslagPos && p.omslagPos!=="contain" ? ` style="object-position:${esc(p.omslagPos)}"` : ""}><div class="wrap"><a class="btn back" href="#projekt">${t("back")}</a><div><span class="mono">${esc(f(p,"typ"))}</span><h1 style="margin-top:10px">${esc(f(p,"namn"))}</h1></div></div></div>`
+      : `<span class="mono">${esc(f(p,"typ"))}</span><h1 style="margin-top:10px">${esc(f(p,"namn"))}</h1>`}
+    ${p.omslag ? `<p class="lead" style="margin-top:32px;max-width:760px">${esc(f(p,"kort"))}</p>` : ""}
+    ${m ? (() => { const lg = `<div class="lagen">${m.map(([n,b,d])=>`<figure data-m="${b==="plattform-vila"?"rest":b==="plattform-arbete"?"work":""}" role="button" tabindex="0"><figcaption><b>${esc(n)}</b><span>${esc(d)}</span></figcaption></figure>`).join("")}</div>`;
+      return p.id==="arbetsplattform" ? ANIM(lg) : `<div style="margin-top:28px">${lg}</div>`; })() : ""}
+    <div class="dgrid">
+      <div>
+        ${p.omslag ? "" : `<p class="lead">${esc(f(p,"kort"))}</p>`}
+        ${sec(t("prob"), f(p,"problem"))}
+        ${sec(t("sol"), f(p,"losning"))}
+        ${f(p,"bidrag") ? `<h3>${t("contrib")}</h3><ul>${f(p,"bidrag").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${val.length ? `<h3>${t("tech")}</h3><ul>${val.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${sec(t("res"), f(p,"resultat"))}
+      </div>
+      <aside class="meta">
+        ${fakta.length ? `<dl>${fakta.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+        ${tags(f(p,"tags"))}
+        <div class="btns" style="margin-top:20px">${p.diva ? `<a class="btn main" href="${esc(p.diva)}" target="_blank" rel="noopener">${t("diva")}</a>` : ""}<a class="btn li" href="${esc(LINKEDIN)}">${t("ask")}</a></div>
+      </aside>
+    </div>
+    <div class="gal">${p.bilder.map((b,i)=>`<figure><button type="button" data-i="${i}" aria-label="${esc(t("lbOpen"))} ${i+1}">${img(b, f(p,"namn"))}</button></figure>`).join("")}</div>`;
+  document.body.classList.add("detail");
+  if (scroll) window.scrollTo(0,0);
+  startAnim();
+}
+let animTimer = null, animObs = null;
+const ANIM = (extra = "") => `<div class="anim"><svg viewBox="0 0 1300 690" role="img" aria-label="${esc(t("rest"))} / ${esc(t("work"))}">
+  <rect x="157" y="472" width="979" height="19" fill="#a9abae" stroke="#555"/>
+  <g fill="#a9abae" stroke="#555"><rect x="294" y="491" width="18" height="134"/><rect x="882" y="491" width="18" height="134"/><rect x="290" y="585" width="26" height="40"/><rect x="878" y="585" width="26" height="40"/></g>
+  <g id="cart" style="transform:translateX(733px)">
+    <g fill="#f2f3f4" stroke="#555" stroke-width="2"><path fill-rule="evenodd" d="M165 58h202v412H165zM175 67h183v115H175zM175 192h183v115H175zM175 342h183v122H175z"/><rect x="163" y="307" width="206" height="25"/><path d="M175 332h48l-48 49zM358 332h-48l48 49z"/></g>
+  </g>
+</svg>${extra}</div>`;
+function startAnim(){
+  clearTimeout(animTimer);
+  const svg = det.querySelector(".anim"); if(!svg) return;
+  const cart = svg.querySelector("#cart"), figs = svg.querySelectorAll("figure[data-m]");
+  let mode = "rest";
+  const set = m => { mode = m; cart.style.transform = m === "rest" ? "translateX(733px)" : "translateX(0px)";
+    figs.forEach(f => { f.classList.toggle("on", f.dataset.m === m); f.setAttribute("aria-pressed", f.dataset.m === m); }); };
+  set("rest");
+  const pick = m => { clearTimeout(animTimer); if (animObs) animObs.disconnect(); set(m); };
+  figs.forEach(f => { f.addEventListener("click", () => pick(f.dataset.m));
+    f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(f.dataset.m); } }); });
+  if (animObs) animObs.disconnect();
+  if (!("IntersectionObserver" in window)) return;
+  animObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) {
+    animObs.disconnect(); animTimer = setTimeout(() => set("work"), 500); } }, {threshold: .6});
+  animObs.observe(svg.querySelector("svg"));
+}
+function route(){
+  const id = location.hash.slice(1);
+  if(!projects.some(x => x.id === id)){
+    const was = document.body.classList.contains("detail");
+    document.body.classList.remove("detail");
+    const el = id && document.getElementById(id);
+    if(was) el ? el.scrollIntoView() : window.scrollTo(0,0);
+    clearTimeout(animTimer); if (animObs) animObs.disconnect();
+    return;
+  }
+  showDetail(true);
+}
+render();
+addEventListener("hashchange", route);
+const farCheck = () => document.body.classList.toggle("far", window.scrollY > 500);
+addEventListener("scroll", farCheck, {passive:true}); addEventListener("hashchange", () => setTimeout(farCheck, 50)); farCheck();
+/* Bildvisare med zoom */
+(() => {
+  const lb = document.getElementById("lb"), stage = lb.querySelector(".stage"), im = lb.querySelector("img"), count = document.getElementById("lbCount");
+  let list = [], idx = 0, sc = 1, tx = 0, ty = 0, back = null;
+  const pts = new Map(); let start = null, moved = false;
+  const apply = () => { im.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`; lb.classList.toggle("z", sc > 1); };
+  const reset = () => { sc = 1; tx = 0; ty = 0; apply(); };
+  const labels = () => lb.querySelectorAll("[data-a]").forEach(b => { const k = {close:"lbClose",prev:"lbPrev",next:"lbNext",in:"lbIn",out:"lbOut"}[b.dataset.a]; b.setAttribute("aria-label", t(k)); b.title = t(k); });
+  const show = i => { idx = (i + list.length) % list.length; reset(); im.src = list[idx].src; im.alt = list[idx].alt;
+    count.textContent = `${idx + 1} / ${list.length}`; lb.querySelectorAll(".nav").forEach(b => b.hidden = list.length < 2); };
+  // zoom runt en punkt (px i fönstret)
+  const zoomAt = (ns, cx, cy) => { ns = Math.min(5, Math.max(1, ns));
+    const r = im.getBoundingClientRect(), ox = r.left - tx, oy = r.top - ty;
+    const px = (cx - ox - tx) / sc, py = (cy - oy - ty) / sc;
+    tx = cx - ox - px * ns; ty = cy - oy - py * ns; sc = ns;
+    if (sc === 1) { tx = 0; ty = 0; } apply(); };
+  const center = () => { const r = stage.getBoundingClientRect(); return [r.width / 2, r.height / 2]; };
+  const open = (imgs, i, from) => { list = imgs; back = from; labels(); lb.classList.add("open"); document.body.style.overflow = "hidden"; show(i); lb.querySelector('[data-a="close"]').focus(); };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; im.removeAttribute("src"); if (back) back.focus(); };
+  document.getElementById("detalj").addEventListener("click", e => {
+    const b = e.target.closest(".gal button"); if (!b) return;
+    const imgs = [...document.querySelectorAll("#detalj .gal img")].map(x => ({src: x.currentSrc || x.src, alt: x.alt}));
+    open(imgs, +b.dataset.i, b);
+  });
+  lb.addEventListener("click", e => {
+    const a = e.target.closest("[data-a]")?.dataset.a;
+    if (a === "close") close(); else if (a === "prev") show(idx - 1); else if (a === "next") show(idx + 1);
+    else if (a === "in") zoomAt(sc * 1.6, ...center()); else if (a === "out") zoomAt(sc / 1.6, ...center());
+    else if (!moved && e.target.closest(".stage")) { const r = im.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); }
+  });
+  im.addEventListener("dblclick", e => zoomAt(sc > 1 ? 1 : 2.5, e.clientX, e.clientY));
+  stage.addEventListener("wheel", e => { e.preventDefault(); zoomAt(sc * Math.exp(-e.deltaY * 0.0018), e.clientX, e.clientY); }, {passive:false});
+  stage.addEventListener("pointerdown", e => { pts.set(e.pointerId, [e.clientX, e.clientY]); stage.setPointerCapture(e.pointerId);
+    moved = false; start = {x: e.clientX, y: e.clientY, tx, ty, d: null, sc};
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; start.d = Math.hypot(a[0]-b[0], a[1]-b[1]); }
+    if (sc > 1) lb.classList.add("drag"); });
+  stage.addEventListener("pointermove", e => { if (!pts.has(e.pointerId) || !start) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2 && start.d) { const [a, b] = [...pts.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]);
+      zoomAt(start.sc * d / start.d, (a[0]+b[0]) / 2, (a[1]+b[1]) / 2); moved = true; return; }
+    const dx = e.clientX - start.x, dy = e.clientY - start.y; if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+    if (sc > 1) { tx = start.tx + dx; ty = start.ty + dy; apply(); } });
+  const up = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); lb.classList.remove("drag");
+    if (pts.size === 0 && start && sc === 1 && !start.d) { const dx = e.clientX - start.x;
+      if (Math.abs(dx) > 60) show(idx + (dx < 0 ? 1 : -1)); }
+    if (pts.size === 0) start = null; };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  addEventListener("keydown", e => { if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(idx - 1); else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "+" || e.key === "=") zoomAt(sc * 1.6, ...center()); else if (e.key === "-") zoomAt(sc / 1.6, ...center());
+    else if (e.key === "Tab") { const f = [...lb.querySelectorAll("button:not([hidden])")]; const i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } });
+  addEventListener("hashchange", () => { if (lb.classList.contains("open")) close(); });
+})();
+
+route();
+}
+</script>
+</body>
+</html>
