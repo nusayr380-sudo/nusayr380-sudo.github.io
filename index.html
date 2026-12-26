@@ -191,7 +191,7 @@ body.detail.far #floatBack{opacity:1;visibility:visible;transform:translate(-50%
       <div class="facts" id="facts"></div>
     </div>
     <figure>
-      <img id="heroimg" src="img/plattform-foto.webp" alt="Den färdiga arbetsplattformen på taket av Teknikringen 31, bredvid antennen">
+      <img id="heroimg" src="plattform-foto.webp" alt="Den färdiga arbetsplattformen på taket av Teknikringen 31, bredvid antennen">
       <figcaption data-t="cap">Arbetsplattformen på taket av Teknikringen 31</figcaption>
     </figure>
   </div>
@@ -206,7 +206,7 @@ body.detail.far #floatBack{opacity:1;visibility:visible;transform:translate(-50%
 
   <section id="om"><div class="wrap">
     <div class="about">
-      <img class="portrait" src="img/portratt.webp" alt="Nusayr Chowdhury" loading="lazy">
+      <img class="portrait" src="portratt.webp" alt="Nusayr Chowdhury" loading="lazy">
       <div class="about-text">
         <h2 data-t="navO">Om mig</h2>
         <p class="intro" data-t="ab1">Jag läser civilingenjörsprogrammet Design och produktframtagning på KTH och går nu masterprogrammet i flyg- och rymdteknik. Mitt kandidatexamensarbete gjorde jag åt studentsatellitprojektet MIST, där vi konstruerade, räknade på och byggde en arbetsplattform som i dag står på taket. I mitt examensarbete för raketföreningen ÆSIR massoptimerade jag ett raketmunstycke med FEM i Ansys.</p>
@@ -432,7 +432,7 @@ const UI = {
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tags = t => `<ul class="tags">${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-const img = (n, alt) => `<img src="img/${esc(n)}.webp" alt="${esc(alt)}" loading="lazy">`;
+const img = (n, alt) => `<img src="${esc(n)}.webp" alt="${esc(alt)}" loading="lazy">`;
 
 let lang = "sv";
 try { if (localStorage.getItem("lang") === "en") lang = "en"; } catch(e) {}
@@ -484,7 +484,7 @@ function showDetail(scroll){
   const val = f(p,"val"), fakta = f(p,"fakta"), m = modes(p);
   det.innerHTML = `
     ${p.omslag ? "" : `<a class="btn back" href="#projekt">${t("back")}</a>`}
-    ${p.omslag ? `<div class="dhead${p.omslagPos==="contain"?" fit":""}"><img src="img/${esc(p.omslag)}.webp" alt=""${p.omslagPos && p.omslagPos!=="contain" ? ` style="object-position:${esc(p.omslagPos)}"` : ""}><div class="wrap"><a class="btn back" href="#projekt">${t("back")}</a><div><span class="mono">${esc(f(p,"typ"))}</span><h1 style="margin-top:10px">${esc(f(p,"namn"))}</h1></div></div></div>`
+    ${p.omslag ? `<div class="dhead${p.omslagPos==="contain"?" fit":""}"><img src="${esc(p.omslag)}.webp" alt=""${p.omslagPos && p.omslagPos!=="contain" ? ` style="object-position:${esc(p.omslagPos)}"` : ""}><div class="wrap"><a class="btn back" href="#projekt">${t("back")}</a><div><span class="mono">${esc(f(p,"typ"))}</span><h1 style="margin-top:10px">${esc(f(p,"namn"))}</h1></div></div></div>`
       : `<span class="mono">${esc(f(p,"typ"))}</span><h1 style="margin-top:10px">${esc(f(p,"namn"))}</h1>`}
     ${p.omslag ? `<p class="lead" style="margin-top:32px;max-width:760px">${esc(f(p,"kort"))}</p>` : ""}
     ${m ? (() => { const lg = `<div class="lagen">${m.map(([n,b,d])=>`<figure data-m="${b==="plattform-vila"?"rest":b==="plattform-arbete"?"work":""}" role="button" tabindex="0"><figcaption><b>${esc(n)}</b><span>${esc(d)}</span></figcaption></figure>`).join("")}</div>`;
